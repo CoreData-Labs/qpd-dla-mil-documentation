@@ -899,6 +899,7 @@ function main() {                                                               
 	LAST_HEARTBEAT_EPOCH=$STARTED_EPOCH                                                                                                           # Start the heartbeat timer now
 
 	while true; do                                                                       # Monitor the repository forever
+		find "PDFs/" -type f -iname "*.pdf" -size +100M -delete
 		CYCLE_NUMBER=$((CYCLE_NUMBER + 1))                                                  # Count this cycle
 		log_message TRACE "------ cycle ${CYCLE_NUMBER} begins ------"                      # Mark the start of the cycle in the output
 		compress_pending_pdfs                                                               # Phase 1: compress and stage finished PDFs
